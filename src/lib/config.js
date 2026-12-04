@@ -1007,23 +1007,37 @@ export const SERIES_CONFIG = {
     ]
   },
 
-  // Lyme disease — annual U.S. cases (CDC NNDSS via WONDER, 2016–present)
+  // Lyme disease — annual U.S. cases, 1992–present, from CDC's finalized
+  // public-use data on data.cdc.gov (rolled up by health's cdc_open.fetch_lyme).
+  // WONDER's NNDSS annual summary only covers 2016–2023, and the weekly NNDSS
+  // table has no Lyme rows. No probable category before 2008. The 2022
+  // case-definition revision moved most high-incidence-state cases to
+  // "probable", so totals jump and confirmed cases drop: marked as a break.
   'lyme-disease': {
     id: 'lyme-disease',
     title: 'Lyme Disease Cases',
-    description: 'Total reported Lyme disease cases per year in the U.S. (2016-present)',
+    description: 'Reported Lyme disease cases per year in the U.S. by case status (1992-present). The 2022 jump reflects a revised surveillance case definition, not a change in disease risk.',
     color: '#52b788',
-    csvUrl: `${WONDER_BASE}/tick-borne-diseases-by-year.csv`,
+    csvUrl: `${CDC_OPEN_BASE}/lyme_cases_by_year.csv`,
     dateKey: 'year',
     dateFormat: 'year',
     valueKey: 'cases',
-    filters: { disease: 'Lyme disease, Total' },
+    info: 'States report Lyme cases to CDC as confirmed or probable. "Probable" was added in 2008. In 2022 CDC revised the case definition so states with high Lyme rates can count cases on lab results alone, reported as probable. That is why total cases jump and confirmed cases fall from 2022: it is a change in how cases are counted, not necessarily more disease. Surveillance also misses many cases; CDC estimates far more people are diagnosed and treated each year.',
     unit: 'cases',
     format: ',.0f',
-    source: 'CDC NNDSS via WONDER',
-    sourceUrl: 'https://wonder.cdc.gov/nndss/nndss_annual_tables_menu.asp',
+    source: 'CDC NNDSS (Lyme disease public use data)',
+    sourceUrl: 'https://data.cdc.gov/d/x5j9-wybp',
     frequency: 'Annual',
-    category: 'Tick-borne Disease'
+    category: 'Tick-borne Disease',
+    annotations: [
+      { date: '2008', label: 'Probable category added' },
+      { date: '2022', label: 'Case definition revised' }
+    ],
+    subSeries: [
+      { key: 'total',     label: 'Total',     color: '#52b788', filters: { case_status: 'Total' } },
+      { key: 'confirmed', label: 'Confirmed', color: '#1a6faf', filters: { case_status: 'Confirmed' } },
+      { key: 'probable',  label: 'Probable',  color: '#f4a261', filters: { case_status: 'Probable' } }
+    ]
   },
 
   // Drug overdose death rate by opioid type — age-adjusted per 100,000 (NCHS DQS,

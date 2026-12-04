@@ -65,7 +65,7 @@ pnpm run prepare-map-topology   # copies us-atlas county/state boundaries into p
 | Wastewater            | [CDC NWSS](https://data.cdc.gov/d/j9g8-acpt)                                                               | RNA copies/person/day (national median) | Weekly             |
 | Kindergarten vacc.    | [CDC SchoolVaxView](https://data.cdc.gov/d/ijqb-a7ye)                                                      | % coverage by vaccine                   | Annual             |
 | Measles               | [CDC Measles Surveillance](https://www.cdc.gov/measles/data-research/index.html)                           | Cases                                   | Weekly / Annual    |
-| Lyme disease          | [CDC NNDSS via WONDER](https://wonder.cdc.gov/)                                                            | Cases                                   | Annual             |
+| Lyme disease          | [CDC NNDSS public use data](https://data.cdc.gov/d/x5j9-wybp)                                              | Cases by case status (1992-present)     | Annual             |
 | Births & fertility    | [CDC WONDER Natality](https://wonder.cdc.gov/natality.html) / [CDC NCHS](https://data.cdc.gov/d/76vv-a7x8) | Births / fertility rate                 | Annual / Quarterly |
 | Mortality             | [CDC WONDER](https://wonder.cdc.gov/) / [CDC NCHS](https://data.cdc.gov/d/489q-934x)                       | Deaths / age-adjusted rates             | Annual / Quarterly |
 | Life expectancy       | [CDC NCHS](https://data.cdc.gov/d/w9j2-ggv5)                                                               | Years at birth by sex                   | Annual             |

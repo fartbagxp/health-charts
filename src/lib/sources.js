@@ -65,7 +65,7 @@ export const DATA_SOURCES = [
     collection: 'Vital records (birth/death certificates) and notifiable-disease case counts, exposed as a query system',
     center: 'NCHS (platform)',
     frequency: 'Annual (long historical runs)',
-    contents: 'Births since 1995, deaths by cause since 1979, maternal mortality, and Lyme/tick-borne cases',
+    contents: 'Births since 1995, deaths by cause since 1979, maternal mortality, and tick-borne cases (2016-2023)',
     url: 'https://wonder.cdc.gov/'
   },
   {
