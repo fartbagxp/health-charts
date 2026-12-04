@@ -21,7 +21,7 @@ center that runs it, how often it refreshes, and what it contains.
 | **U.S. Flu VE Network**, outpatient test-negative studies | NCIRD, Influenza Division | Test-negative case-control studies at network sites | Annual (per season) | Adjusted flu vaccine effectiveness with 95% CI |
 | **RESP-NET** (COVID-NET, RSV-NET, FluSurv-NET) | NCIRD respiratory surveillance programs | Population-based surveillance: lab-confirmed hospitalizations via EIP/IHSP catchment labs plus medical-record review | Weekly (seasonal) | Lab-confirmed flu/COVID/RSV hospitalization rates |
 | **NVSS**, National Vital Statistics System (Rapid Release) | NCHS, Div. of Vital Statistics | Death and birth certificates filed by state vital-records offices | Weekly to quarterly (provisional) | Provisional mortality rates, % deaths from COVID/flu/RSV, birth indicators, monthly deaths by cause, life expectancy |
-| **WONDER**, over NVSS and NNDSS | NCHS (platform) | Vital records and notifiable-disease case counts, as a query system | Annual (long runs) | Births since 1995, deaths by cause since 1979, maternal mortality, Lyme/tick-borne cases |
+| **WONDER**, over NVSS and NNDSS | NCHS (platform) | Vital records and notifiable-disease case counts, as a query system | Annual (long runs) | Births since 1995, deaths by cause since 1979, maternal mortality, tick-borne cases (2016-2023) |
 | **NIS**, National Immunization Survey (adult COVID / fall respiratory) | NCIRD, Immunization Services Div. | Random-digit-dial and probability-panel telephone survey | Weekly (respiratory season) | Adult flu/COVID/RSV vaccination coverage |
 | **SchoolVaxView**, School Vaccination Assessment Program | NCIRD, Immunization Services Div. | State/local immunization programs report kindergarten school-entry records | Annual (school year) | Kindergarten MMR/DTaP/polio/HepB/varicella coverage and exemptions, national and by state |
 | **NHSN (LTCF)**, nursing-home component | NCEZID, Div. of Healthcare Quality Promotion | Nursing-home facility reporting | Weekly | Nursing-home resident COVID/flu/RSV cases and up-to-date vaccination |
@@ -54,7 +54,8 @@ center that runs it, how often it refreshes, and what it contains.
 | Nursing-home vaccination | NHSN (LTCF) | `tscn-ryh9` → `nursing_home_resp.csv` |
 | Mortality rate / birth rate / life expectancy | NVSS | `489q-934x`, `76vv-a7x8`, `w9j2-ggv5` |
 | Annual births / deaths / deaths by cause | WONDER | natality & UCD mortality exports |
-| Maternal mortality, Lyme disease | WONDER (NVSS / NNDSS) | `maternal-mortality-*`, `tick-borne-*` |
+| Maternal mortality | WONDER (NVSS) | `maternal-mortality-*` |
+| Lyme disease (1992-present, by case status) | NNDSS public use data | `84rx-ksgd` + `qtbi-xd4i` + `x5j9-wybp` → `lyme_cases_by_year.csv` |
 | Measles weekly / annual | Measles Surveillance | `measles_weekly_cases.csv`, `measles_annual_history.csv` |
 | Wastewater: COVID / flu / RSV / measles / H5 / mpox | NWSS | `j9g8-acpt`, `ymmh-divb`, `45cq-cw4i`, `akvg-8vrb`, `mtpu-urpp`, `xpxn-rzgz` |
 | COVID wastewater activity level | NWSS (public metric) | `2ew6-ywp6` → `nwss_metric.csv` |
