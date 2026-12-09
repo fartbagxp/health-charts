@@ -319,13 +319,19 @@ export const WEEKLY_BUCKET = {
 // WEEKLY_BUCKET for weekly series running on different exact-date cadences
 // (e.g. hospitalization vs. wastewater sample-collection dates), which snaps
 // each row to the Monday of its week before comparing.
-export function indexToCommonBase(series, bucket = ANNUAL_BUCKET) {
+//
+// `baseBucket` pins the base to a specific bucket (it must exist in every
+// series) instead of the earliest shared one.
+export function indexToCommonBase(series, bucket = ANNUAL_BUCKET, baseBucket = null) {
   const bucketsPerSeries = series.map(s => new Set(s.rows.map(r => bucket.key(r.date))));
   const allBuckets = [...bucketsPerSeries[0]].filter(b => bucketsPerSeries.every(bs => bs.has(b)));
   if (!allBuckets.length) {
     throw new Error('No overlapping periods across the given series');
   }
-  const baseBucket = Math.min(...allBuckets);
+  if (baseBucket != null && !allBuckets.includes(baseBucket)) {
+    throw new Error(`Base period ${baseBucket} is missing from at least one series`);
+  }
+  baseBucket ??= Math.min(...allBuckets);
 
   return series.map(s => {
     const byBucket = new Map(s.rows.map(r => [bucket.key(r.date), r]));

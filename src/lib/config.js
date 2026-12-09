@@ -6,6 +6,7 @@ const GRASP_PROCESSED_BASE = 'https://raw.githubusercontent.com/fartbagxp/health
 const WISQARS_BASE = 'https://raw.githubusercontent.com/fartbagxp/health/main/data/raw/wisqars';
 const SEER_BASE = 'https://raw.githubusercontent.com/fartbagxp/health/main/data/raw/seer';
 const DQS_BASE = 'https://raw.githubusercontent.com/fartbagxp/health/main/data/raw/dqs';
+const NCES_BASE = 'https://raw.githubusercontent.com/fartbagxp/health/main/data/raw/nces';
 
 export const SERIES_CONFIG = {
   flu: {
@@ -271,24 +272,43 @@ export const SERIES_CONFIG = {
     ]
   },
 
-  // U.S. annual births (CDC WONDER, 1995–2024)
+  // U.S. annual births (CDC WONDER, 1995–present). health's
+  // fetch_births_by_year.py merges the three natality epochs (D10/D27/D66)
+  // into one file and refreshes it weekly, so new final years appear on
+  // their own.
   'births-annual': {
     id: 'births-annual',
     title: 'U.S. Annual Births',
-    description: 'Total U.S. live births per year, 1995-2024 (CDC WONDER natality data)',
+    description: 'Total U.S. live births per year, 1995-present (CDC WONDER natality data)',
     color: '#f4a261',
-    csvUrls: [
-      `${WONDER_BASE}/births-by-year-1995-2002.csv`,
-      `${WONDER_BASE}/births-by-year-2003-2006.csv`,
-      `${WONDER_BASE}/births-by-year-2007-2024.csv`
-    ],
-    dateKey: 'Year',
+    csvUrl: `${WONDER_BASE}/births-by-year.csv`,
+    dateKey: 'year',
     dateFormat: 'year',
-    valueKey: 'Births',
+    valueKey: 'births',
     unit: 'births',
     format: ',.0f',
     source: 'CDC WONDER (Natality)',
     sourceUrl: 'https://wonder.cdc.gov/natality-v2009.html',
+    frequency: 'Annual',
+    category: 'Birth & Mortality'
+  },
+
+  // Public-school kindergarten enrollment (NCES Digest Table 203.10, via
+  // health's `nces enrollment`). `year` is the fall the school year starts
+  // (2024 = 2024-25). NCES publishes in thousands, so values are rounded.
+  'kindergarten-enrollment': {
+    id: 'kindergarten-enrollment',
+    title: 'Public Kindergarten Enrollment',
+    description: 'U.S. public school kindergarten enrollment each fall, 50 states + DC, 1980-present (annual since 1990; NCES Common Core of Data)',
+    color: '#1a6faf',
+    csvUrl: `${NCES_BASE}/public-enrollment-by-grade.csv`,
+    dateKey: 'year',
+    dateFormat: 'year',
+    valueKey: 'kindergarten',
+    unit: 'students',
+    format: ',.0f',
+    source: 'NCES Digest of Education Statistics',
+    sourceUrl: 'https://nces.ed.gov/programs/digest/d25/tables/dt25_203.10.asp',
     frequency: 'Annual',
     category: 'Birth & Mortality'
   },
@@ -1173,7 +1193,7 @@ export const SERIES_CONFIG = {
 };
 
 export const CATEGORIES = [
-  { name: 'All Series', series: ['flu', 'flu-region', 'covid', 'rsv', 'resp-deaths-flu', 'resp-deaths-covid', 'resp-deaths-rsv', 'vacc-flu', 'vacc-covid', 'vacc-rsv', 'nursing-flu', 'nursing-covid', 'nursing-rsv', 'wastewater-covid', 'wastewater-flu', 'wastewater-rsv', 'wastewater-measles', 'wastewater-h5', 'measles-weekly', 'measles-annual', 'lyme-disease', 'births-annual', 'deaths-annual', 'deaths-circulatory', 'deaths-cancer', 'deaths-cancer-by-type', 'cancer-sex-lung', 'cancer-sex-colorectal', 'cancer-sex-pancreas', 'cancer-sex-liver', 'deaths-respiratory', 'deaths-by-place', 'mortality-all', 'life-expectancy-combined', 'birth-rate', 'maternal-mortality', 'death-rates-historical', 'injury-drug-od', 'injury-suicide', 'injury-homicide', 'injury-firearm', 'suicide-by-sex', 'beam-foodborne', 'schoolvax', 'schoolvax-mmr-florida', 'drug-deaths-by-year', 'drug-overdose-rate-by-type', 'health-spending-per-capita', 'wastewater-mpox', 'wastewater-covid-percentile', 'cfa-epidemic-growth'] },
+  { name: 'All Series', series: ['flu', 'flu-region', 'covid', 'rsv', 'resp-deaths-flu', 'resp-deaths-covid', 'resp-deaths-rsv', 'vacc-flu', 'vacc-covid', 'vacc-rsv', 'nursing-flu', 'nursing-covid', 'nursing-rsv', 'wastewater-covid', 'wastewater-flu', 'wastewater-rsv', 'wastewater-measles', 'wastewater-h5', 'measles-weekly', 'measles-annual', 'lyme-disease', 'births-annual', 'kindergarten-enrollment', 'deaths-annual', 'deaths-circulatory', 'deaths-cancer', 'deaths-cancer-by-type', 'cancer-sex-lung', 'cancer-sex-colorectal', 'cancer-sex-pancreas', 'cancer-sex-liver', 'deaths-respiratory', 'deaths-by-place', 'mortality-all', 'life-expectancy-combined', 'birth-rate', 'maternal-mortality', 'death-rates-historical', 'injury-drug-od', 'injury-suicide', 'injury-homicide', 'injury-firearm', 'suicide-by-sex', 'beam-foodborne', 'schoolvax', 'schoolvax-mmr-florida', 'drug-deaths-by-year', 'drug-overdose-rate-by-type', 'health-spending-per-capita', 'wastewater-mpox', 'wastewater-covid-percentile', 'cfa-epidemic-growth'] },
   { name: 'Forecasting', series: ['cfa-epidemic-growth'] },
   { name: 'Hospitalizations', series: ['flu', 'flu-region', 'covid', 'rsv'] },
   { name: 'Vaccination Coverage', series: ['vacc-flu', 'vacc-covid', 'vacc-rsv', 'schoolvax', 'schoolvax-mmr-florida'] },
@@ -1182,7 +1202,7 @@ export const CATEGORIES = [
   { name: 'Wastewater Surveillance', series: ['wastewater-covid', 'wastewater-flu', 'wastewater-rsv', 'wastewater-measles', 'wastewater-h5', 'wastewater-mpox', 'wastewater-covid-percentile'] },
   { name: 'Measles', series: ['measles-weekly', 'measles-annual'] },
   { name: 'Tick-borne Disease', series: ['lyme-disease'] },
-  { name: 'Birth & Mortality', series: ['births-annual', 'birth-rate', 'deaths-annual', 'deaths-circulatory', 'deaths-cancer', 'deaths-cancer-by-type', 'deaths-respiratory', 'deaths-by-place', 'mortality-all', 'life-expectancy-combined', 'maternal-mortality'] },
+  { name: 'Birth & Mortality', series: ['births-annual', 'kindergarten-enrollment', 'birth-rate', 'deaths-annual', 'deaths-circulatory', 'deaths-cancer', 'deaths-cancer-by-type', 'deaths-respiratory', 'deaths-by-place', 'mortality-all', 'life-expectancy-combined', 'maternal-mortality'] },
   { name: 'Life Expectancy', series: ['life-expectancy-combined'] },
   { name: 'Mortality', series: ['death-rates-historical', 'mortality-all', 'deaths-annual', 'deaths-circulatory', 'deaths-cancer', 'deaths-cancer-by-type', 'deaths-respiratory', 'deaths-by-place'] },
   { name: 'Cancer Mortality', series: ['deaths-cancer', 'deaths-cancer-by-type', 'cancer-sex-lung', 'cancer-sex-colorectal', 'cancer-sex-pancreas', 'cancer-sex-liver'] },

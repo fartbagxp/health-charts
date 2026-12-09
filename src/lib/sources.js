@@ -69,6 +69,15 @@ export const DATA_SOURCES = [
     url: 'https://wonder.cdc.gov/'
   },
   {
+    system: 'NCES Common Core of Data',
+    program: 'Digest of Education Statistics, Table 203.10 (CCD State Nonfiscal Survey)',
+    collection: 'State education agencies report public-school membership by grade each fall',
+    center: 'National Center for Education Statistics (U.S. Dept. of Education), not CDC',
+    frequency: 'Annual (school year)',
+    contents: 'Public-school enrollment by grade, national; kindergarten is paired with births five years earlier',
+    url: 'https://nces.ed.gov/programs/digest/d25/tables/dt25_203.10.asp'
+  },
+  {
     system: 'NIS (Adult COVID / Fall Respiratory modules)',
     program: 'National Immunization Survey',
     collection: 'Random-digit-dial and probability-panel telephone survey',
