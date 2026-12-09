@@ -51,6 +51,7 @@
       <a href={resolve(`/compare/measles-vaccination`)} class="nav-link" onclick={() => navOpen = false}>Measles vs. Vaccination</a>
       <a href={resolve(`/compare/covid-retrospective`)} class="nav-link" onclick={() => navOpen = false}>COVID Retrospective</a>
       <a href={resolve(`/compare/measles-wastewater`)} class="nav-link" onclick={() => navOpen = false}>Measles vs. Wastewater</a>
+      <a href={resolve(`/compare/births-kindergarten`)} class="nav-link" onclick={() => navOpen = false}>Births vs. Kindergarten</a>
     </div>
     <div class="nav-search">
       <input
