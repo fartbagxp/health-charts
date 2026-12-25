@@ -138,8 +138,8 @@
         birth year is plotted on the fall that cohort reaches kindergarten, so the dashed stretch shows
         classes already born but not yet in school.
         {#if kinder && births}
-          {@const k = rowFor(kinder, lastEnrolledFall)}
-          {@const b = births.rows[births.rows.length - 1]}
+          {const k = $derived(rowFor(kinder, lastEnrolledFall))}
+          {const b = $derived(births.rows[births.rows.length - 1])}
           Kindergarten enrollment is {fmtChange(k.pct)} as of fall {lastEnrolledFall}, and the cohort
           arriving in fall {b.year} is {fmtChange(b.pct)} from {BASE_FALL - LAG}.
         {/if}
@@ -189,7 +189,7 @@
         {#if hoveredYear != null}
           <RuleX data={[{ date: new Date(hoveredYear, 0, 1) }]} x={(d) => d.date} stroke="var(--fg-muted)" strokeOpacity={0.4} />
           {#each series as s}
-            {@const r = rowFor(s, hoveredYear)}
+            {const r = $derived(rowFor(s, hoveredYear))}
             {#if r}
               <Dot data={[r]} x="date" y="pct" fill={s.color} stroke="var(--bg-card)" strokeWidth={2} r={5} />
             {/if}
@@ -197,8 +197,8 @@
         {/if}
         {#snippet overlay()}
           {#if hoveredYear != null}
-            {@const k = rowFor(kinder, hoveredYear)}
-            {@const b = rowFor(births, hoveredYear)}
+            {const k = $derived(rowFor(kinder, hoveredYear))}
+            {const b = $derived(rowFor(births, hoveredYear))}
             <div class="tip-box" style="position:fixed; {flipLeft ? `right:${window.innerWidth - clientX + 14}px` : `left:${clientX + 14}px`}; top:{clientY}px; transform:translateY(-50%); pointer-events:none">
               <div class="tip-date">Kindergarten class of fall {hoveredYear}</div>
               <div class="tip-row">
@@ -233,8 +233,8 @@
           </thead>
           <tbody>
             {#each allYears as year}
-              {@const k = rowFor(kinder, year)}
-              {@const b = rowFor(births, year)}
+              {const k = $derived(rowFor(kinder, year))}
+              {const b = $derived(rowFor(births, year))}
               <tr>
                 <td>{year}</td>
                 <td>{k ? format(kinder.format)(k.value) : '—'}</td>

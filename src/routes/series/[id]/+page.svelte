@@ -262,7 +262,7 @@
                   <span class="tip-label">{sub.label}</span>
                   <span class="tip-val">{fmt(+sub.datum[config.valueKey])}{#if !priorYears.length} <span style="font-size:0.72rem;opacity:0.7">{config.unit}</span>{/if}</span>
                   {#each priorYears as k}
-                    {@const p = sub.priors.find(p => p.yearsAgo === k)}
+                    {const p = $derived(sub.priors.find(p => p.yearsAgo === k))}
                     <span class="tip-val tip-prior-val">{p ? fmt(p.value) : '—'}</span>
                   {/each}
                 </div>
