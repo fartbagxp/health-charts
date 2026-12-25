@@ -24,7 +24,7 @@
   });
 </script>
 
-<span class="infotip" onmouseenter={() => (open = true)} onmouseleave={() => (open = false)}>
+<span class="infotip" role="group" onmouseenter={() => (open = true)} onmouseleave={() => (open = false)}>
   <button
     bind:this={btn}
     type="button"
@@ -37,7 +37,7 @@
     onblur={() => (open = false)}
     onkeydown={(e) => { if (e.key === 'Escape') open = false; }}
   >?</button>
-  <span {id} role="tooltip" class="infotip-bubble" class:open bind:this={bubble} style="left:{pos.left}px; top:{pos.top}px">{text}</span>
+  <span {id} role="tooltip" class={["infotip-bubble", { open }]} bind:this={bubble} style="left:{pos.left}px; top:{pos.top}px">{text}</span>
 </span>
 
 <style>

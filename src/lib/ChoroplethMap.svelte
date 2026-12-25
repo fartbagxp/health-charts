@@ -154,9 +154,7 @@
   <div class="chart-loading-placeholder" aria-busy="true"></div>
 {:else}
   <div
-    class="chart-wrap map-wrap"
-    class:can-pan={zoomable && zoomScale > ZOOM_MIN}
-    class:dragging
+    class={["chart-wrap map-wrap", { "can-pan": zoomable && zoomScale > ZOOM_MIN, dragging }]}
     role="figure"
     bind:this={mapWrapEl}
     onpointermove={onPointerMove}
@@ -174,8 +172,7 @@
     {/if}
 
     <div
-      class="zoom-content"
-      class:no-transition={dragging}
+      class={["zoom-content", { "no-transition": dragging }]}
       style="transform: translate({panX}px, {panY}px) scale({zoomScale})"
     >
       <Plot projection="albers-usa" color={{ legend: true, ...color }} style="width:100%">

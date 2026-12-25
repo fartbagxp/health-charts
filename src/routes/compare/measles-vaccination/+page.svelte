@@ -162,7 +162,7 @@
         {/each}
         {#if hoveredYear != null}
           {#each series as s}
-            {@const r = rowFor(s, hoveredYear)}
+            {const r = $derived(rowFor(s, hoveredYear))}
             {#if r}
               <Dot data={[r]} x="date" y="index" fill={s.color} r={4} />
             {/if}
@@ -173,7 +173,7 @@
             <div class="tip-box" style="position:fixed; {flipLeft ? `right:${window.innerWidth - clientX + 14}px` : `left:${clientX + 14}px`}; top:{clientY}px; transform:translateY(-50%); pointer-events:none">
               <div class="tip-date">{hoveredYear}</div>
               {#each series as s}
-                {@const r = rowFor(s, hoveredYear)}
+                {const r = $derived(rowFor(s, hoveredYear))}
                 <div class="tip-row">
                   <span class="tip-swatch" style="background:{s.color}"></span>
                   <span class="tip-label">{s.label}</span>
@@ -206,7 +206,7 @@
               <tr>
                 <td>{year}</td>
                 {#each series as s}
-                  {@const r = rowFor(s, year)}
+                  {const r = $derived(rowFor(s, year))}
                   <td>{r ? format(s.format)(r.value) : '—'}</td>
                   <td>{r ? r.index.toFixed(1) : '—'}</td>
                 {/each}

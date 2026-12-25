@@ -44,7 +44,7 @@
 <nav>
   <div class="nav-inner">
     <a href={resolve(`/`)} class="nav-logo"><span>Health</span>Charts</a>
-    <div class="nav-links" class:open={navOpen}>
+    <div class={["nav-links", { open: navOpen }]}>
       <a href={resolve(`/map`)} class="nav-link" onclick={() => navOpen = false}>PLACES Map</a>
       <a href={resolve(`/map/measles`)} class="nav-link" onclick={() => navOpen = false}>Measles Map</a>
       <a href={resolve(`/map/low-birthweight`)} class="nav-link" onclick={() => navOpen = false}>Low Birthweight Map</a>
@@ -84,8 +84,7 @@
     </button>
     <button
       type="button"
-      class="theme-toggle"
-      class:is-dark={theme === 'dark'}
+      class={["theme-toggle", { "is-dark": theme === 'dark' }]}
       onclick={toggleTheme}
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       aria-pressed={theme === 'dark'}

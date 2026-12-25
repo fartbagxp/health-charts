@@ -261,20 +261,20 @@
     <div class="map-control">
       <span>Geography</span>
       <div class="seg">
-        <button class:active={level === 'state'} onclick={() => (level = 'state')}>State</button>
-        <button class:active={level === 'county'} onclick={() => (level = 'county')}>County</button>
+        <button class={{ active: level === 'state' }} onclick={() => (level = 'state')}>State</button>
+        <button class={{ active: level === 'county' }} onclick={() => (level = 'county')}>County</button>
       </div>
     </div>
 
-    <div class="map-control" class:disabled={!canAgeAdjust}>
+    <div class={["map-control", { disabled: !canAgeAdjust }]}>
       <span>Prevalence</span>
       <div class="seg">
         <button
-          class:active={effectiveValueType === 'CrdPrv'}
+          class={{ active: effectiveValueType === 'CrdPrv' }}
           onclick={() => (valueType = 'CrdPrv')}>Crude</button
         >
         <button
-          class:active={effectiveValueType === 'AgeAdjPrv'}
+          class={{ active: effectiveValueType === 'AgeAdjPrv' }}
           disabled={!canAgeAdjust}
           onclick={() => (valueType = 'AgeAdjPrv')}>Age-adjusted</button
         >
@@ -331,12 +331,12 @@
         </p>
       {/if}
       {#each measuresByCategory as cat}
-        {@const rows = cat.items.filter((m) => profile.has(m.measureId))}
+        {const rows = $derived(cat.items.filter((m) => profile.has(m.measureId)))}
         {#if rows.length}
           <div class="panel-cat">{cat.label}</div>
           {#each rows as m}
-            {@const r = profile.get(m.measureId)}
-            <div class="pm" class:current={m.measureId === measureId}>
+            {const r = $derived(profile.get(m.measureId))}
+            <div class={["pm", { current: m.measureId === measureId }]}>
               <div class="pm-row">
                 <span class="pm-label">{m.label}</span>
                 <span class="pm-val"
